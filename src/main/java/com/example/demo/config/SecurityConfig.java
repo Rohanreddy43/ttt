@@ -30,7 +30,15 @@ public class SecurityConfig {
         http
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**", "/", "/index.html", "/css/**", "/js/**").permitAll()
+                .requestMatchers(
+                    "/api/auth/**",
+                    "/",
+                    "/index.html",
+                    "/assets/**",
+                    "/favicon.ico",
+                    "/*.css",
+                    "/*.js"
+                ).permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session
